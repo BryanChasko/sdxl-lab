@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "model": "sdxl (comfyui)",
+  "status": "planned",
+  "rules": {
+    "no_live_calls_in_check": true,
+    "fixtures_before_real_tasks": true,
+    "live_calls_require_execute": true,
+    "run_once": true,
+    "task_qualification": "base-fail-reference-pass"
+  },
+  "tracks": [
+    {
+      "id": "sdxl-local-fixture",
+      "model": "sd_xl_base_1.0.safetensors",
+      "seed": 101,
+      "repository": "BryanChasko/sdxl-lab",
+      "tasks": ["fixture/hello-world"],
+      "acceptance": "the fixture prompt renders through the base preset graph with an explicit seed and a sidecar carrying seed, checkpoint, sampler, steps, cfg, and size",
+      "metrics": ["passed", "wall_s", "seed", "sha256", "cost_usd"]
+    },
+    {
+      "id": "sdxl-ec2-spot-fixture",
+      "model": "sd_xl_base_1.0.safetensors",
+      "seed": 101,
+      "repository": "BryanChasko/sdxl-lab",
+      "tasks": ["fixture/hello-world"],
+      "hosting_policy": "spot-first, stop-or-terminate in the same run, renders stream off before any reclaim",
+      "acceptance": "the same fixture completes on an ec2 gpu host with the instance-hour rate and ran-hours recorded; cost labeled computed, never billed",
+      "metrics": ["passed", "wall_s", "instance_hours", "cost_usd", "sha256"]
+    },
+    {
+      "id": "sdxl-turbo-backlog",
+      "model": "DreamShaperXL_Turbo_V2.safetensors",
+      "seed": 101,
+      "repository": "BryanChasko/sdxl-lab",
+      "tasks": ["fixture/hello-world"],
+      "acceptance": "the turbo preset (euler/normal, 8 steps, cfg 2.0, 1344x768) renders the fixture and the base-vs-turbo parameter contrast is recorded per run",
+      "metrics": ["passed", "wall_s", "seed", "sha256", "cost_usd"]
+    }
+  ]
+}
